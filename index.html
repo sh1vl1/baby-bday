@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>for my cutie</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:"Press Start 2P", monospace;
+  background: linear-gradient(#241532, #12081c 70%);
+  background-size:200% 200%;
+  animation:bgShift 20s ease infinite;
+  image-rendering:pixelated;
+}
+
+@keyframes bgShift{
+  0%{ background-position: 0% 0%; }
+  50%{ background-position: 100% 100%; }
+  100%{ background-position: 0% 0%; }
+}
+
+/* pixel overlay */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,0.05)0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,0.05)0 1px,transparent 1px 3px);
+}
+
+/* moon */
+.moon{
+  position:absolute;
+  top:60px;
+  right:80px;
+  width:32px;
+  height:32px;
+  background:#dcd3ff;
+  box-shadow:0 0 6px #cfc4ff;
+  animation:moonGlow 6s ease-in-out infinite;
+}
+
+@keyframes moonGlow{
+  0%,100%{ box-shadow:0 0 6px #cfc4ff; }
+  50%{ box-shadow:0 0 14px #e4dcff; }
+}
+
+/* cloud */
+.cloud{
+  position:absolute;
+  top:20px;
+  left:25%;
+  width:90px;
+  height:40px;
+  background:#fff;
+  opacity:.4;
+  box-shadow:10px 0 #fff,20px 0 #fff,10px -10px #fff;
+  animation:drift 120s linear infinite;
+}
+
+@keyframes drift{
+  from{transform:translateX(-200px);}
+  to{transform:translateX(120vw);}
+}
+
+/* stars */
+.star{
+  position:absolute;
+  font-size:7px;
+  color:#f3ecff;
+  animation:twinkle calc(2s + var(--t)) infinite;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:.3;}
+  50%{opacity:1;}
+}
+
+/* shooting star */
+.shoot{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:#fff;
+  box-shadow:0 0 6px #fff;
+  animation:shoot 1s linear forwards;
+}
+
+@keyframes shoot{
+  0%{transform:translate(0,0) rotate(20deg); opacity:1;}
+  100%{transform:translate(160px,80px) rotate(20deg); opacity:0;}
+}
+
+/* layout */
+.container{
+  text-align:center;
+  margin-top:110px;
+}
+
+/* cake */
+.cake{
+  position:relative;
+  width:260px;
+  margin:auto;
+  filter:drop-shadow(0 0 18px rgba(200,170,255,0.35));
+  animation:cakeFloat 4s ease-in-out infinite;
+}
+
+@keyframes cakeFloat{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-4px); }
+}
+
+/* layers */
+.layer{
+  height:50px;
+  border:4px solid #a56adf;
+  box-shadow:5px 5px 0 #7a4bb0;
+  position:relative;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #cba6ff 0px,
+      #cba6ff 8px,
+      #c19df7 8px,
+      #c19df7 10px
+    );
+}
+
+.layer.top{width:140px;margin:auto;}
+.layer.mid{width:200px;margin:auto;}
+.layer.bot{width:260px;margin:auto;}
+
+/* icing drips */
+.layer::before{
+  content:"";
+  display:block;
+  height:12px;
+  background:
+    linear-gradient(#eee4ff,#eee4ff),
+    radial-gradient(circle at 10px 12px,#eee4ff 6px,transparent 7px),
+    radial-gradient(circle at 40px 12px,#eee4ff 7px,transparent 8px),
+    radial-gradient(circle at 80px 12px,#eee4ff 6px,transparent 7px);
+  background-repeat:no-repeat;
+  background-size:100% 8px, 20px 20px, 20px 20px, 20px 20px;
+  border-bottom:3px solid #c7b5ff;
+}
+
+/* sprinkles */
+.layer::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(#ffffff 1px, transparent 1px),
+    radial-gradient(#ffd6ff 1px, transparent 1px);
+  background-size:14px 14px;
+  opacity:.5;
+}
+
+/* single top dot */
+.decor{
+  position:absolute;
+  top:-12px;
+  left:50%;
+  transform:translateX(-50%);
+}
+.dot{
+  width:6px;
+  height:6px;
+  background:#ff9eea;
+}
+
+/* candle */
+.candle{
+  width:6px;
+  height:24px;
+  background:#fff;
+  position:absolute;
+  top:-28px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+/* flame */
+.flame{
+  width:8px;
+  height:8px;
+  background:#ffd6ff;
+  position:absolute;
+  top:-38px;
+  left:50%;
+  transform:translateX(-50%);
+  box-shadow:0 0 8px #ffd6ff;
+  animation:flicker .2s infinite;
+}
+
+@keyframes flicker{
+  50%{ transform:translateX(-50%) scale(1.2); }
+}
+
+/* message */
+.message{
+  margin-top:50px;
+  font-size:10px;
+  color:#e2d9ff;
+  min-height:60px;
+  line-height:2;
+  letter-spacing:1px;
+  white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="cloud"></div>
+
+<script>
+/* stars */
+for(let i=0;i<40;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.innerText="✶";
+  s.style.top=Math.random()*220+"px";
+  s.style.left=Math.random()*100+"vw";
+  s.style.setProperty("--t", Math.random()*2 + "s");
+  document.body.appendChild(s);
+}
+
+/* shooting stars */
+setInterval(()=>{
+  if(Math.random()<0.4){
+    let s=document.createElement("div");
+    s.className="shoot";
+    s.style.top=Math.random()*160+"px";
+    s.style.left=Math.random()*100+"vw";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1000);
+  }
+},4000);
+</script>
+
+<div class="container">
+  <div class="cake" id="cake">
+    <div class="layer top"></div>
+    <div class="layer mid"></div>
+    <div class="layer bot"></div>
+
+    <div class="decor">
+      <div class="dot"></div>
+    </div>
+
+    <div class="candle"></div>
+    <div class="flame" id="flame"></div>
+  </div>
+
+  <div class="message" id="message">
+close your eyes and make a wish
+  </div>
+</div>
+
+<script>
+const cake=document.getElementById("cake");
+const flame=document.getElementById("flame");
+const message=document.getElementById("message");
+
+let clicked=false;
+
+cake.onclick=()=>{
+  if(clicked){
+    type("i meant it… more than you think ♡", ()=>{});
+    return;
+  }
+
+  clicked=true;
+
+  cake.style.transform="scale(0.96)";
+  setTimeout(()=> cake.style.transform="scale(1)",150);
+
+  cake.style.animation="none";
+  setTimeout(()=>{
+    cake.style.animation="cakeFloat 4s ease-in-out infinite";
+  },2000);
+
+  flame.style.display="none";
+
+  glowCake();
+  candleSpark(25);
+
+  runLines([
+    "happy birthday, parth ♡",
+    "i hope today feels like it was made just for you",
+    "and i hope you never forget",
+    "how loved you are",
+    "especially by me <3"
+  ]);
+};
+
+function runLines(lines){
+  let i=0;
+  function next(){
+    if(i>=lines.length) return;
+    type(lines[i], ()=>{
+      setTimeout(()=>{
+        i++;
+        next();
+      },1000);
+    });
+  }
+  next();
+}
+
+function type(text, done){
+  message.textContent="";
+  let i=0;
+  let int=setInterval(()=>{
+    message.textContent += text[i];
+    i++;
+    if(i>=text.length){
+      clearInterval(int);
+      done();
+    }
+  },75);
+}
+
+function glowCake(){
+  cake.style.transition="filter 1s ease";
+  cake.style.filter="drop-shadow(0 0 30px rgba(220,190,255,0.6))";
+  setTimeout(()=>{
+    cake.style.filter="drop-shadow(0 0 18px rgba(200,170,255,0.35))";
+  },1500);
+}
+
+function candleSpark(count){
+  const rect = cake.getBoundingClientRect();
+  const cx = rect.left + rect.width/2;
+  const cy = rect.top - 30;
+
+  for(let i=0;i<count;i++){
+    let s=document.createElement("div");
+    s.innerText="✦";
+    s.style.position="fixed";
+    s.style.left=cx+"px";
+    s.style.top=cy+"px";
+    s.style.color="#fff3ff";
+
+    let dx=(Math.random()*80-40);
+    let dy=-(40+Math.random()*60);
+
+    s.animate([
+      { transform:"translate(0,0)", opacity:1 },
+      { transform:`translate(${dx}px, ${dy}px)`, opacity:0 }
+    ],{
+      duration:800+Math.random()*600,
+      easing:"ease-out"
+    });
+
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1500);
+  }
+}
+</script>
+
+</body>
+</html>
